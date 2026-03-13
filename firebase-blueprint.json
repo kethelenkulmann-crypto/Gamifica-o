@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "TeamMember": {
+      "title": "Team Member",
+      "description": "A team member in the Customer Support team.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "photo_url": { "type": "string" },
+        "role": { "type": "string" }
+      },
+      "required": ["name", "photo_url"]
+    },
+    "WeeklyEntry": {
+      "title": "Weekly Entry",
+      "description": "Weekly performance metrics for a team member.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "member_id": { "type": "string" },
+        "week": { "type": "string" },
+        "csat_5": { "type": "number" },
+        "csat_4": { "type": "number" },
+        "csat_3": { "type": "number" },
+        "csat_2": { "type": "number" },
+        "csat_1": { "type": "number" },
+        "response_time": { "type": "number" },
+        "tickets": { "type": "number" },
+        "best_practice_description": { "type": "string" },
+        "best_practice_date": { "type": "string" }
+      },
+      "required": ["member_id", "week", "csat_5", "csat_4", "csat_3", "csat_2", "csat_1", "response_time", "tickets"]
+    },
+    "MonthlyStat": {
+      "title": "Monthly Stat",
+      "description": "Aggregated monthly statistics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "member_id": { "type": "string" },
+        "month": { "type": "string" },
+        "total_points": { "type": "number" },
+        "csat_percentage": { "type": "number" }
+      },
+      "required": ["member_id", "month"]
+    },
+    "Recognition": {
+      "title": "Recognition",
+      "description": "Awards and recognitions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "member_id": { "type": "string" },
+        "type": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["member_id", "type", "date"]
+    },
+    "BestPractice": {
+      "title": "Best Practice",
+      "description": "Shared best practices.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "member_id": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["member_id", "description", "date"]
+    }
+  },
+  "firestore": {
+    "/team_members/{memberId}": {
+      "schema": "TeamMember",
+      "description": "Collection of team members."
+    },
+    "/weekly_entries/{entryId}": {
+      "schema": "WeeklyEntry",
+      "description": "Collection of weekly performance entries."
+    },
+    "/monthly_stats/{statId}": {
+      "schema": "MonthlyStat",
+      "description": "Collection of monthly statistics."
+    },
+    "/recognitions/{recognitionId}": {
+      "schema": "Recognition",
+      "description": "Collection of recognitions."
+    },
+    "/best_practices/{bpId}": {
+      "schema": "BestPractice",
+      "description": "Collection of best practices."
+    }
+  }
+}

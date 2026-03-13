@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper to check for admin privileges
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.admin == true || 
+        (request.auth.token.email == "kethelenkulmann97@gmail.com" && request.auth.token.email_verified == true)
+      );
+    }
+
+    // Dashboard público - leitura liberada
+    match /weekly_entries/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /team_members/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /monthly_stats/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /recognitions/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /best_practices/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
